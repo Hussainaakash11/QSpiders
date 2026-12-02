@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center><h1>This is Customer Page</h1></center>
+    <hr>
+    <h1>All the Customers</h1>
+    <hr>
+    {% if customer %}
+    {% for i in customer %}
+    <h2>Name:{{i.name}}</h2>
+    <h2>Address:{{i.address}}</h2>
+    <hr>
+    {% endfor %}
+    
+    {% else %}
+    <h2>No customer is in the List</h2>
+    {% endif %}
+
+    <button><a href="{% url 'home' %}">Home Page</a></button>
+</body>
+</html>
