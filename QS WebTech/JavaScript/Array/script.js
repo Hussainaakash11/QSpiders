@@ -101,7 +101,82 @@ console.log(present)
 */
 
 // includes(searchElement, startingFrom)
+/*
 const skill = ["html","css","js","java","html"]
 const isPresent = skill.includes("html",1)
 console.log(skill)
 console.log(isPresent)
+*/
+
+// Reverse
+/*
+const num= [10,20,30,40,50]
+const s = num.reverse()
+console.log(s)
+console.log(num)
+*/
+
+// Sorting:
+/*
+It is higher order function.
+- Assending Order: arr.sort((a,b)=> a-b)
+- Desending Order: arr.sort((a,b)=> b-a)
+*/
+
+/*
+const number = [10,20,60,70,80,30,40,50]
+const e = number.sort((a,b)=>a-b)
+const numberr = [10,20,60,70,80,30,40,50]
+const f = numberr.sort((a,b)=>b-a)
+console.log(e)
+console.log(f)
+
+*/
+
+// buses.sort((a,b) => a.fare - b.fare)
+
+// forEach(callback): Even you write return statement in callbacj forEach return undefined
+
+/*
+const arryy = [10,20,30,40,50,60];
+arryy.forEach((element,index) =>{
+    // console.log(element + " at " + index);
+    console.log(`We have ${element} at ${index}`);
+});
+
+const name = "virat \n kohli";
+console.log(name);
+
+const arryy = [10,20,30,40,50,60];
+const op = [];
+arryy.forEach((element,index) =>{
+    element*=10;
+    op.push(element);
+});
+console.log(op);
+
+
+const arryy = [1,2,3,4,5];
+const op = [];
+arryy.forEach((element,index) =>{
+    op.push(element+10);
+});
+console.log(op); 
+
+const arryy = [1,2,3,4,5];
+const op = [];
+const r = arryy.forEach((element) =>{
+    return op.push(element**2);
+});
+console.log(op); 
+console.log(r);
+*/
+
+//map(callback): 
+
+const mapArray = [10,20,30,40,50];
+const neww = mapArray.map((element)=>{
+    return element*10;
+});
+console.log(mapArray); 
+console.log(neww);
