@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    {% if articles %}
+    <center><h1>This is Article Page</h1></center>
+    {% for i in articles %}
+    <h2>{{i.id}}.{{i.title}}</h2>
+    <p>
+        {{i.content | truncatechars:80}}
+        <button><a href="{% url 'spec_article' i.id %}">Read More</a></button>
+    </p>
+    <hr>
+    {% endfor %}
+    {% else %}
+    <p>Sorry , Currently no articles are available...!!</p>
+    {% endif %}
+    <button><a href="{% url 'home' %}">Home</a></button>
+
+</body>
+</html>

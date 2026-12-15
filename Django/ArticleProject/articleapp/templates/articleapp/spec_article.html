@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ article.title }}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <h1>{{article.title | upper}}</h1>
+    <p>{{article.content}}</p>
+    <hr>
+    <h3>
+        By :{{article.author}},
+        published Date :{{article.published_on}}
+    </h3>
+    <button><a href="{% url 'all_articles' %}">Go Back</a></button>
+    <button><a href="#">Update</a></button>
+    <button><a href="{% url 'delete' article.id %}">Delete</a></button>
+</body>
+</html>

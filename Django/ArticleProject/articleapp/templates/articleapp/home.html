@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <center><h1>This is Home Page</h1></center>
+    <button><a href="{% url 'form' %}">Add Article</a></button>
+    <button><a href="{% url 'all_articles' %}">Show Article</a></button>
+</body>
+</html>

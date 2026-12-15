@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Article</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+  </head>
+  <body>
+    <center>
+        {% if submited %}
+        <p>The article is uploaded successfully ...!!</p>
+        {% else %}
+
+      <h1>Add your Article here..</h1>
+      <form method="post">
+        {% csrf_token %}
+        <label for="">Title</label>
+        <input type="text" name="title" />
+        <br />
+        <label for="">Content</label>
+        <textarea name="content" id=""></textarea>
+        <br />
+        <label for="">Author</label>
+        <input type="text" name="author" />
+        <br />
+        <label for="">Published On</label>
+        <input type="datetime-local" name="published_on" />
+        <br />
+        <button>Add</button>
+      </form>
+    </center>
+    {% endif %}
+    <hr>
+    <button><a href="{% url 'home' %}">Home</a></button>
+  </body>
+</html>
