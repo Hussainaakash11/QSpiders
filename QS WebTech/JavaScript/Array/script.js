@@ -48,135 +48,717 @@ console.log(items);
 
 // output = ["html", "css", "js","react", "java"]
 
-// const skills = ["html", "java"];
+/**
+ * ! slice(starting index, last index + 1)
+ 
+
+const arr = [ 10 , 20 , 30 , 40 , 50 , 60 , 70 , 80 , 90 , 100];
+// index       0    1    2    3   4     5   6    7     8    9      
 
 
-// Splice : Used to add or remove values from an array.
-// Insertion:
-/*
-const val = [20,34,56,43];
-val.splice(1,0,30,32);
-console.log(val);
+const copyArr = arr.slice(2,7)
+console.log(copyArr);
+console.log("original arr:", arr);
 */
 
-// Deletion:
-/*
-const ary = [10,200,300,20,30]
-const z=ary.splice(1,2)
-console.log(ary)
-console.log(z)
-*/
+/**
+ * ! indexOf(search element, starting index) => index number or -1
 
-// Updation:
-/*
-const arry=[10,200,30,400,50];
-const ab = arry.splice(1,3,20,30,40);
-console.log(arry);
-console.log(ab);
-*/
+const skills = ["html", "css", "js", "react","html"];
+//  index         0       1     2       3      4
+
+const isPresent = skills.indexOf("html", 1)
+console.log(isPresent);
+ */
+
+/**
+ * ! includes(search element, starting index) => true | false
 
 
-/*
-slice: It is used to copy array elements.
-     - It will not modify the original array 
-     - It returns array of copied elements.
-     slice(startingIndex, endingIndex + 1)
+const skills = ["html", "css", "js", "react"];
+//  index         0       1     2       3      
+
+const isPresent = skills.includes("html");
+console.log(isPresent);
+ */
+
+/**
+ * ! reverse()
+
+const arr = [100,200,300,400,500];
+
+arr.reverse();   // [500,400,300,200,100]
+
+console.log(arr);
+ */
+
+/**
+ * ! sort
+ 
+const theaters = [
+    {id: 101, name: "Vikas Cinema", city: "delhi", ticket: 370 },
+    {id: 102, name: "PVR superplex", city: "noida",ticket: 1100 },
+    {id: 103, name: "Conplex Cinemas", city:"gurugram", ticket: 570 },
+    {id: 104, name: "PVR INOX", city: "delhi", ticket: 1100 },
+    {id: 105, name: "Miraj Cinema", city:"noida", ticket: 450 },
+    {id: 106, name: "Movies Magic", city: "delhi", ticket: 470 },
+    {id: 107, name: "PVR MGF", city:"gurugram", ticket: 1200 },
+]
+
+
+theaters.sort((a,b) => b.ticket - a.ticket)
+
+
+
+const buses = [
+    {id: 1, name: "Ashok travels", fare: 750},
+    {id: 2, name: "Flix Bus", fare: 1300},
+    {id: 3, name: "Zing Bus", fare: 1600},
+    {id: 4, name: "Laxmi Travels", fare: 800},
+    {id: 5, name: "Gorakdham Express", fare: 1500},
+    {id: 6, name: "Get Book Cab", fare: 1100}
+]
+
+
+buses.sort((a,b) => a.fare - b.fare);
+
+console.log(buses)
+
+
+/**
+ * ! forEach(callback)
+ 
+
+const arr = [10,20,30,40,50];
+
+arr.forEach((element,index) => {
+    console.log(`${element} at index ${index}`);
+})
     */
 
-/*
-const slice = [10,20,30,40,50,60,70,80,90]
-const copySlice = slice.slice(3,8)
-console.log(slice)
-console.log(copySlice)
+/**
+ * ! single line string:-
+const fname = 'Mahendra';
+const mid = "Singh"
+const lname = 'Dhoni';
 */
 
-// IndexOf
-// indexOf(searchElement, startingFrom)
+/**
+* ! multi line string | Template String
+const fullname = `Mahendra
+Singh
+Dhoni`
 
-/*
-const skill = ["html","css","js","java","html"]
-const present = skill.indexOf("html",1)
-console.log(skill)
-console.log(present)
+console.log(fullname)
+
+
+const name = prompt("Enter fullname");
+const age = +prompt("Enter your age");
+
+const msg = `Hello ${name} and your age is ${age}`;
+console.log(msg);
 */
 
-// includes(searchElement, startingFrom)
-/*
-const skill = ["html","css","js","java","html"]
-const isPresent = skill.includes("html",1)
-console.log(skill)
-console.log(isPresent)
+/**
+ * ! Example-1 input = [10,20,30,40,50], output = [100,200,300,400,500]
+ 
+
+const arr = [10,20,30,40,50];
+
+const output = [];
+
+arr.forEach((element, index) => {
+     output.push( element * 10)
+})  
 */
 
-// Reverse
-/*
-const num= [10,20,30,40,50]
-const s = num.reverse()
-console.log(s)
-console.log(num)
-*/
+/**
+ * ! Example-2 input = [1,2,3,4,5], output = [11,12,13,14,15]
+ 
 
-// Sorting:
-/*
-It is higher order function.
-- Assending Order: arr.sort((a,b)=> a-b)
-- Desending Order: arr.sort((a,b)=> b-a)
-*/
+const arr2 = [1,2,3,4,5];
+const output = [];
 
-/*
-const number = [10,20,60,70,80,30,40,50]
-const e = number.sort((a,b)=>a-b)
-const numberr = [10,20,60,70,80,30,40,50]
-const f = numberr.sort((a,b)=>b-a)
-console.log(e)
-console.log(f)
-
-*/
-
-// buses.sort((a,b) => a.fare - b.fare)
-
-// forEach(callback): Even you write return statement in callbacj forEach return undefined
-
-/*
-const arryy = [10,20,30,40,50,60];
-arryy.forEach((element,index) =>{
-    // console.log(element + " at " + index);
-    console.log(`We have ${element} at ${index}`);
+arr2.forEach((element) => {
+   output.push(element+10)
 });
 
-const name = "virat \n kohli";
-console.log(name);
-
-const arryy = [10,20,30,40,50,60];
-const op = [];
-arryy.forEach((element,index) =>{
-    element*=10;
-    op.push(element);
-});
-console.log(op);
-
-
-const arryy = [1,2,3,4,5];
-const op = [];
-arryy.forEach((element,index) =>{
-    op.push(element+10);
-});
-console.log(op); 
-
-const arryy = [1,2,3,4,5];
-const op = [];
-const r = arryy.forEach((element) =>{
-    return op.push(element**2);
-});
-console.log(op); 
-console.log(r);
+console.log(output);
 */
 
-//map(callback): 
+/**
+ * ! Example-3 input = [1,2,3,4,5], output = [1,4,9,16,25]
 
-const mapArray = [10,20,30,40,50];
-const neww = mapArray.map((element)=>{
-    return element*10;
-});
-console.log(mapArray); 
-console.log(neww);
+
+const arr4 = [1,2,3,4,5];
+const x = arr4.map(element => element * element);
+console.log("x:",x);
+ 
+
+const arr = [10,20,30,40,50];
+
+const x = arr.filter((element, index) => {
+                    return element > 30;
+                });
+
+console.log("x:",x);
+                           
+*/
+
+/**
+ * ! Example-2 of filter and sort method
+ 
+const buses = [
+    {id: 1, name: "Ashok travels", fare: 750},
+    {id: 2, name: "Flix Bus", fare: 1300},
+    {id: 3, name: "Zing Bus", fare: 1600},
+    {id: 4, name: "Laxmi Travels", fare: 800},
+    {id: 5, name: "Gorakdham Express", fare: 1500},
+    {id: 6, name: "Get Book Cab", fare: 1100}
+]
+
+
+const x = buses.filter(element => element.fare > 1000).sort((a,b) => a.fare - b.fare)
+
+console.log("x:",x);
+
+
+
+const theaters = [
+    {id: 101, name: "Vikas Cinema", city: "delhi", ticket: 370 },
+    {id: 102, name: "PVR superplex", city: "noida",ticket: 1100 },
+    {id: 103, name: "Conplex Cinemas", city:"gurugram", ticket: 570 },
+    {id: 104, name: "PVR INOX", city: "delhi", ticket: 1100 },
+    {id: 105, name: "Miraj Cinema", city:"noida", ticket: 450 },
+    {id: 106, name: "Movies Magic", city: "delhi", ticket: 470 },
+    {id: 107, name: "PVR MGF", city:"gurugram", ticket: 1200 },
+]
+
+
+ * ! write a logic to find gurugram based theaters?
+const x = theaters.filter(element => element.city.includes("gurugram"));
+console.log(x)
+
+
+
+// ! write a logic to find delhi based theaters whose price is less than 500?
+
+const y = theaters.filter(element => element.city.includes("delhi") && element.ticket < 500)
+console.log(y);
+*/
+
+/**
+ * ! reduce(callback, initial value)
+ 
+
+const arr = [10,20,30,40,50];
+
+const total = arr.reduce((acc,element) => acc + element,0)
+console.log("total:",total);
+
+
+const products = [
+  // Fresh Fruits
+  {
+    id: 1,
+    name: "Fresh Red Apples",
+    category: "Fresh Fruits",
+    price: 120,
+    oldPrice: 150,
+    rating: 4.8,
+    image: "photo-1560806887-1e4cd0b6cbd6",
+  },
+  {
+    id: 2,
+    name: "Fresh Bananas",
+    category: "Fresh Fruits",
+    price: 50,
+    oldPrice: 60,
+    rating: 4.7,
+    image: "photo-1571771894821-ce9b6c11b08e",
+  },
+  {
+    id: 3,
+    name: "Fresh Oranges",
+    category: "Fresh Fruits",
+    price: 80,
+    oldPrice: 100,
+    rating: 4.6,
+    image: "photo-1547514701-42782101795e",
+  },
+  {
+    id: 4,
+    name: "Fresh Mangoes",
+    category: "Fresh Fruits",
+    price: 100,
+    oldPrice: 130,
+    rating: 4.9,
+    image: "photo-1553279768-865429fa0078",
+  },
+  {
+    id: 5,
+    name: "Green Grapes",
+    category: "Fresh Fruits",
+    price: 90,
+    oldPrice: 110,
+    rating: 4.7,
+    image: "photo-1537640538966-79f369143f8f",
+  },
+  {
+    id: 6,
+    name: "Fresh Watermelon",
+    category: "Fresh Fruits",
+    price: 40,
+    oldPrice: 50,
+    rating: 4.5,
+    image: "photo-1563114773-84221bd62daa",
+  },
+  {
+    id: 7,
+    name: "Fresh Strawberries",
+    category: "Fresh Fruits",
+    price: 150,
+    oldPrice: 180,
+    rating: 4.8,
+    image: "photo-1464965911861-746a04b4bca6",
+  },
+
+  // Dairy Products
+  {
+    id: 8,
+    name: "Fresh Milk",
+    category: "Dairy Products",
+    price: 60,
+    oldPrice: 70,
+    rating: 4.7,
+    image: "photo-1563636619-e9143da7973b",
+  },
+  {
+    id: 9,
+    name: "Fresh Paneer",
+    category: "Dairy Products",
+    price: 90,
+    oldPrice: 110,
+    rating: 4.8,
+    image: "photo-1631452180519-c014fe946bc7",
+  },
+  {
+    id: 10,
+    name: "Creamy Butter",
+    category: "Dairy Products",
+    price: 55,
+    oldPrice: 65,
+    rating: 4.6,
+    image: "photo-1589985270826-4b7bb135bc9d",
+  },
+  {
+    id: 11,
+    name: "Greek Yogurt",
+    category: "Dairy Products",
+    price: 80,
+    oldPrice: 100,
+    rating: 4.8,
+    image: "photo-1488477181946-6428a0291777",
+  },
+  {
+    id: 12,
+    name: "Cheddar Cheese",
+    category: "Dairy Products",
+    price: 120,
+    oldPrice: 145,
+    rating: 4.7,
+    image: "photo-1486297678162-eb2a19b0a32d",
+  },
+  {
+    id: 13,
+    name: "Fresh Curd",
+    category: "Dairy Products",
+    price: 35,
+    oldPrice: 45,
+    rating: 4.5,
+    image: "photo-1571212515416-fef01fc43637",
+  },
+
+  // Vegetables
+  {
+    id: 14,
+    name: "Organic Vegetables",
+    category: "Vegetables",
+    price: 80,
+    oldPrice: 100,
+    rating: 4.9,
+    image: "photo-1540420773420-3366772f4999",
+  },
+  {
+    id: 15,
+    name: "Fresh Tomatoes",
+    category: "Vegetables",
+    price: 30,
+    oldPrice: 40,
+    rating: 4.7,
+    image: "photo-1546094096-0df4bcaaa337",
+  },
+  {
+    id: 16,
+    name: "Fresh Potatoes",
+    category: "Vegetables",
+    price: 25,
+    oldPrice: 35,
+    rating: 4.6,
+    image: "photo-1518977676601-b53f82aba655",
+  },
+  {
+    id: 17,
+    name: "Green Capsicum",
+    category: "Vegetables",
+    price: 40,
+    oldPrice: 50,
+    rating: 4.5,
+    image: "photo-1563565375-f3fdfdbefa83",
+  },
+  {
+    id: 18,
+    name: "Fresh Broccoli",
+    category: "Vegetables",
+    price: 65,
+    oldPrice: 80,
+    rating: 4.8,
+    image: "photo-1459411621453-7b03977f4bfc",
+  },
+  {
+    id: 19,
+    name: "Fresh Carrots",
+    category: "Vegetables",
+    price: 35,
+    oldPrice: 45,
+    rating: 4.7,
+    image: "photo-1445282768818-728615cc910a",
+  },
+  {
+    id: 20,
+    name: "Fresh Spinach",
+    category: "Vegetables",
+    price: 25,
+    oldPrice: 35,
+    rating: 4.6,
+    image: "photo-1576045057995-568f588f82fb",
+  },
+  {
+    id: 21,
+    name: "Fresh Cauliflower",
+    category: "Vegetables",
+    price: 35,
+    oldPrice: 45,
+    rating: 4.5,
+    image: "photo-1568584711075-3d021a7c3ca3",
+  },
+
+  // Bakery
+  {
+    id: 22,
+    name: "Fresh Bread",
+    category: "Bakery",
+    price: 45,
+    oldPrice: 55,
+    rating: 4.6,
+    image: "photo-1509440159596-0249088772ff",
+  },
+  {
+    id: 23,
+    name: "Chocolate Croissant",
+    category: "Bakery",
+    price: 65,
+    oldPrice: 80,
+    rating: 4.8,
+    image: "photo-1555507036-ab1f4038808a",
+  },
+  {
+    id: 24,
+    name: "Butter Cookies",
+    category: "Bakery",
+    price: 50,
+    oldPrice: 65,
+    rating: 4.5,
+    image: "photo-1499636136210-6f4ee915583e",
+  },
+  {
+    id: 25,
+    name: "Chocolate Muffins",
+    category: "Bakery",
+    price: 70,
+    oldPrice: 90,
+    rating: 4.7,
+    image: "photo-1607958996333-41aef7caefaa",
+  },
+  {
+    id: 26,
+    name: "Fresh Donuts",
+    category: "Bakery",
+    price: 40,
+    oldPrice: 50,
+    rating: 4.6,
+    image: "photo-1551024506-0bccd828d307",
+  },
+
+  // Snacks
+  {
+    id: 27,
+    name: "Salted Potato Chips",
+    category: "Snacks",
+    price: 20,
+    oldPrice: 25,
+    rating: 4.5,
+    image: "photo-1566478989037-eec170784d0b",
+  },
+  {
+    id: 28,
+    name: "Chocolate Cookies",
+    category: "Snacks",
+    price: 40,
+    oldPrice: 50,
+    rating: 4.7,
+    image: "photo-1499636136210-6f4ee915583e",
+  },
+  {
+    id: 29,
+    name: "Mixed Dry Fruits",
+    category: "Snacks",
+    price: 180,
+    oldPrice: 220,
+    rating: 4.9,
+    image: "photo-1608797178974-15b35a64ede9",
+  },
+  {
+    id: 30,
+    name: "Roasted Almonds",
+    category: "Snacks",
+    price: 150,
+    oldPrice: 180,
+    rating: 4.8,
+    image: "photo-1508061253366-f7da158b6d46",
+  },
+  {
+    id: 31,
+    name: "Salted Peanuts",
+    category: "Snacks",
+    price: 35,
+    oldPrice: 45,
+    rating: 4.5,
+    image: "photo-1567892737950-30c4db37cd89",
+  },
+
+  // Beverages
+  {
+    id: 32,
+    name: "Fresh Orange Juice",
+    category: "Beverages",
+    price: 80,
+    oldPrice: 100,
+    rating: 4.7,
+    image: "photo-1600271886742-f049cd451bba",
+  },
+  {
+    id: 33,
+    name: "Cold Coffee",
+    category: "Beverages",
+    price: 90,
+    oldPrice: 110,
+    rating: 4.8,
+    image: "photo-1461023058943-07fcbe16d735",
+  },
+  {
+    id: 34,
+    name: "Green Tea",
+    category: "Beverages",
+    price: 120,
+    oldPrice: 145,
+    rating: 4.6,
+    image: "photo-1556679343-c7306c1976bc",
+  },
+  {
+    id: 35,
+    name: "Fresh Coconut Water",
+    category: "Beverages",
+    price: 40,
+    oldPrice: 50,
+    rating: 4.7,
+    image: "photo-1546173159-315724a31696",
+  },
+  {
+    id: 36,
+    name: "Mineral Water",
+    category: "Beverages",
+    price: 20,
+    oldPrice: 25,
+    rating: 4.5,
+    image: "photo-1523362628745-0c100150b504",
+  },
+
+  // Rice & Grains
+  {
+    id: 37,
+    name: "Premium Basmati Rice",
+    category: "Rice & Grains",
+    price: 140,
+    oldPrice: 170,
+    rating: 4.9,
+    image: "photo-1586201375761-83865001e31c",
+  },
+  {
+    id: 38,
+    name: "Whole Wheat Atta",
+    category: "Rice & Grains",
+    price: 55,
+    oldPrice: 65,
+    rating: 4.7,
+    image: "photo-1627485937980-221c88ac04f9",
+  },
+  {
+    id: 39,
+    name: "Moong Dal",
+    category: "Rice & Grains",
+    price: 110,
+    oldPrice: 130,
+    rating: 4.8,
+    image: "photo-1515543904379-3d757afe72e4",
+  },
+  {
+    id: 40,
+    name: "Chana Dal",
+    category: "Rice & Grains",
+    price: 85,
+    oldPrice: 100,
+    rating: 4.6,
+    image: "photo-1518843875459-f738682238a6",
+  },
+  {
+    id: 41,
+    name: "Quinoa Seeds",
+    category: "Rice & Grains",
+    price: 160,
+    oldPrice: 190,
+    rating: 4.8,
+    image: "photo-1586201375761-83865001e31c",
+  },
+
+  // Personal Care
+  {
+    id: 42,
+    name: "Herbal Shampoo",
+    category: "Personal Care",
+    price: 120,
+    oldPrice: 145,
+    rating: 4.6,
+    image: "photo-1608248543803-ba4f8c70ae0b",
+  },
+  {
+    id: 43,
+    name: "Refreshing Face Wash",
+    category: "Personal Care",
+    price: 95,
+    oldPrice: 120,
+    rating: 4.7,
+    image: "photo-1556229010-6c3f2c9ca5f8",
+  },
+  {
+    id: 44,
+    name: "Moisturizing Body Lotion",
+    category: "Personal Care",
+    price: 150,
+    oldPrice: 180,
+    rating: 4.8,
+    image: "photo-1601049541289-9b1b7bbbfe19",
+  },
+
+  // Household Essentials
+  {
+    id: 45,
+    name: "Dishwashing Liquid",
+    category: "Household Essentials",
+    price: 65,
+    oldPrice: 80,
+    rating: 4.5,
+    image: "photo-1585421514738-01798e348b17",
+  },
+  {
+    id: 46,
+    name: "Laundry Detergent",
+    category: "Household Essentials",
+    price: 110,
+    oldPrice: 135,
+    rating: 4.7,
+    image: "photo-1582735689369-4fe89db7114c",
+  },
+  {
+    id: 47,
+    name: "Kitchen Paper Towels",
+    category: "Household Essentials",
+    price: 50,
+    oldPrice: 65,
+    rating: 4.5,
+    image: "photo-1583947215259-38e31be8751f",
+  },
+  {
+    id: 48,
+    name: "Garbage Bags",
+    category: "Household Essentials",
+    price: 40,
+    oldPrice: 50,
+    rating: 4.4,
+    image: "photo-1605600659873-d808a13e4d9a",
+  },
+
+  // Breakfast Essentials
+  {
+    id: 49,
+    name: "Crunchy Corn Flakes",
+    category: "Breakfast Essentials",
+    price: 130,
+    oldPrice: 155,
+    rating: 4.7,
+    image: "photo-1521483451569-e33803c0330c",
+  },
+  {
+    id: 50,
+    name: "Creamy Peanut Butter",
+    category: "Breakfast Essentials",
+    price: 140,
+    oldPrice: 170,
+    rating: 4.8,
+    image: "photo-1589367920969-ab8e050bbb04",
+  },
+];
+
+const totalPrice = products.reduce((acc, element) => acc + element.price, 0);
+console.log("totalPrice:", totalPrice);
+
+// Array.isArray();
+
+const arr = [10,20,30,40]
+const x = "Hello"
+
+const obj={
+    fullname : "Aakash Hussain"
+}
+
+console.log(typeof(arr)) 
+console.log(typeof(x))
+console.log(typeof(obj))
+console.log(Array.isArray(arr)) // true
+console.log(Array.isArray(obj)) // false
+
+// find() vs filter()
+// find(): It returns the first element that matches the first condition else undefined if nothing is found.
+// filter(): It returns all which match the condition.
+
+
+// some() vs every()
+const emp = [
+    {id:101, name:"Aakash", role:"Dev"},
+    {id:101, name:"Hussain", role:"AI"},
+    {id:101, name:"Naikoo", role:"ML"}
+]
+
+const res = emp.some((element,index) => element.role==="Dev");
+console.log(res)
+*/
