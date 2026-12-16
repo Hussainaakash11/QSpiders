@@ -8,6 +8,35 @@
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
-    <center><h1>This is Update Page</h1></center>
+    <center>
+        {% if submited %}
+        <p>The article is uploaded successfully ...!!</p>
+        {% else %}
+
+      <h1>Update your Article here..</h1>
+
+      <form method="post" class="form">
+        {% csrf_token %}
+        <label for="">Title</label>
+        <input type="text" name="title" value="{{article.title}}"  />
+        <br />
+        <label for="">Content</label>
+        <textarea name="content" id="">{{article.content}}</textarea>
+        <br />
+        <label for="">Author</label>
+        <input type="text" name="author" value="{{article.author}}" />
+        <br />
+        <label for="">Published On</label>
+        <input type="datetime-local" name="published_on"  value="{{ article.published_on|date:'Y-m-d\\TH:i' }}"/>
+        <br />
+        <button>Add</button>
+      </form>  
+    </center>
+    {% endif %}
+    <hr>
+
+    <center>
+    <button><a href="{% url 'home' %}">Home</a></button>
+    </center>
 </body>
 </html>

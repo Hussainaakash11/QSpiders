@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from articleapp.models import ArticleModel
 # Create your views here.
 
@@ -31,10 +31,24 @@ def specific_article_view(request,id):
     context = {'article':article}
     return render(request,'articleapp/spec_article.html',context)
 
-def update_article(request):
-    return render(request,'articleapp/update.html')
+def update_article(request,id):
+    article = ArticleModel.objects.get(id=id)
+    context = {'article':article}
+
+    if request.method == 'POST':
+            article.title = request.POST.get('title')
+            article.author = request.POST.get('author')
+            article.content = request.POST.get('content')
+            article.published_on = request.POST.get('published_on')
+            article.save()
+            context = {'submited':True}
+    return render(request,'articleapp/update.html',context)
 
 def delete_article(request,id):
     article = ArticleModel.objects.get(id=id)
     context = {'article':article}
+
+    if request.method == 'POST':
+        article.delete()
+        return redirect('all_articles')
     return render(request,'articleapp/del_article.html',context)

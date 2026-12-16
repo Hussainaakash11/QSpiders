@@ -8,11 +8,16 @@
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
-    {% if article %}
 
         <h1>Are you sure you want to delete "{{ article.title }}"?</h1>
-        <button><a href="" class="btn">Yes, delete</a></button>
-        <button><a href="{% url 'spec_article' article.id %}" class="btn">No, cancel</a></button>
-    {% endif %}
+        <center>
+        <form method="post">
+            {% csrf_token %}
+            <button>Yes, delete</button>
+        
+        <button><a href="{% url 'spec_article' article.id %}">No, cancel</a></button>
+        </form>
+        </center>
+
 </body>
 </html>

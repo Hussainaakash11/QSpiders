@@ -16,7 +16,7 @@
         published Date :{{article.published_on}}
     </h3>
     <button><a href="{% url 'all_articles' %}">Go Back</a></button>
-    <button><a href="#">Update</a></button>
+    <button><a href="{% url 'update' article.id %}">Update</a></button>
     <button><a href="{% url 'delete' article.id %}">Delete</a></button>
 </body>
 </html>
