@@ -1,0 +1,88 @@
+{% extends 'articleapp/base.html' %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{% url 'home' %}">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{% url 'all_articles' %}">Articles</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ article.title|truncatechars:45 }}</span>
+</nav>
+
+<article class="article-detail-card">
+    <header class="article-detail-header">
+        <div class="article-meta detail-meta">
+            <span class="author-chip">
+                <span class="author-avatar" aria-hidden="true">{{ article.author|slice:":1"|upper }}</span>
+                <span>{{ article.author }}</span>
+            </span>
+            <time class="meta-pill" datetime="{{ article.published_on|date:'c' }}">
+                {{ article.published_on|date:"F j, Y" }} &bull; {{ article.published_on|date:"g:i A" }}
+            </time>
+            <span class="meta-pill">{{ article.read_time }} min read ({{ article.word_count }} word{{ article.word_count|pluralize }})</span>
+        </div>
+
+        <h1 class="article-detail-title">{{ article.title }}</h1>
+    </header>
+
+    <div class="article-detail-body">
+        {% if article.content %}
+            {{ article.content|linebreaks }}
+        {% else %}
+            <p class="muted-note">This article currently has no body text. Click "Edit Article" below to add content.</p>
+        {% endif %}
+    </div>
+
+    <footer class="article-detail-footer">
+        <a href="{% url 'all_articles' %}" class="btn btn-secondary">&larr; Back to Articles</a>
+        <div class="detail-actions">
+            <a href="{% url 'update' article.id %}" class="btn btn-gradient">Edit Article</a>
+            <a href="{% url 'delete' article.id %}" class="btn btn-danger-outline">Delete Article</a>
+        </div>
+    </footer>
+</article>
+
+<section class="section-block">
+    <div class="section-header">
+        <div>
+            <h2>Continue Reading</h2>
+            <p class="section-subtitle">More articles available in your collection.</p>
+        </div>
+        <a href="{% url 'all_articles' %}" class="pill-link">All articles &rarr;</a>
+    </div>
+
+    {% if related_articles %}
+    <div class="article-grid article-grid-2">
+        {% for item in related_articles %}
+        <article class="article-card card-accent">
+            <div class="article-meta">
+                <span class="meta-badge">
+                    <span class="mini-avatar" aria-hidden="true">{{ item.author|slice:":1"|upper }}</span>
+                    {{ item.author }}
+                </span>
+                <span class="meta-pill">{{ item.published_on|date:"M d, Y" }}</span>
+                <span class="meta-pill">{{ item.read_time }} min read</span>
+            </div>
+            <h3 class="article-card-title">
+                <a href="{% url 'spec_article' item.id %}">{{ item.title }}</a>
+            </h3>
+            <p class="article-excerpt">{{ item.content|truncatechars:130 }}</p>
+            <div class="card-footer">
+                <a href="{% url 'spec_article' item.id %}" class="read-more-link">Read article &rarr;</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state-card empty-state-compact">
+        <h3>No other articles yet</h3>
+        <p>This is currently the only article in your library. Add another piece to build out your reading list.</p>
+        <div class="empty-actions">
+            <a href="{% url 'form' %}" class="btn btn-gradient btn-sm">Write Another Article</a>
+        </div>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

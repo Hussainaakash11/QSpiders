@@ -1,0 +1,155 @@
+{% extends 'articleapp/base.html' %}
+
+{% block title %}All Articles{% endblock %}
+
+{% block content %}
+<section class="page-header page-header-banner">
+    <div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Articles</span>
+        </nav>
+        <h1>Published Articles</h1>
+        <p class="page-subtitle">
+            {% if total_count %}
+                Explore {{ total_count }} published article{{ total_count|pluralize }} across all authors and topics.
+            {% else %}
+                Your reading room is currently empty. Publish your first piece to get started.
+            {% endif %}
+        </p>
+    </div>
+    <div class="page-header-actions">
+        <a href="{% url 'form' %}" class="btn btn-gradient">+ Write Article</a>
+    </div>
+</section>
+
+{% if total_count %}
+<section class="toolbar-card" aria-label="Filter and sort articles">
+    <form method="get" class="filter-form" id="articleFilterForm">
+        <div class="search-field">
+            <span class="search-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </span>
+            <label for="articleSearchInput" class="sr-only">Search articles</label>
+            <input
+                type="search"
+                id="articleSearchInput"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search by title, author, or keyword..."
+                autocomplete="off"
+            >
+        </div>
+        <div class="sort-field">
+            <label for="articleSortSelect" class="sr-only">Sort articles</label>
+            <select id="articleSortSelect" name="sort">
+                <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest First</option>
+                <option value="oldest" {% if sort_by == 'oldest' %}selected{% endif %}>Oldest First</option>
+                <option value="title" {% if sort_by == 'title' %}selected{% endif %}>Title (A-Z)</option>
+            </select>
+        </div>
+        <div class="filter-buttons">
+            <button type="submit" class="btn btn-secondary">Apply</button>
+            {% if search_query %}
+            <a href="{% url 'all_articles' %}" class="btn btn-ghost">Clear</a>
+            {% endif %}
+        </div>
+    </form>
+    <p class="results-summary" id="resultsSummary">
+        Showing <strong>{{ filtered_count }}</strong> of {{ total_count }} article{{ total_count|pluralize }}
+        {% if search_query %}for "<strong>{{ search_query }}</strong>"{% endif %}.
+    </p>
+</section>
+{% endif %}
+
+{% if articles %}
+<div class="article-grid" id="articlesContainer">
+    {% for article in articles %}
+    <article
+        class="article-card card-accent"
+        data-search-text="{{ article.title|lower }} {{ article.author|lower }} {{ article.content|lower }}"
+    >
+        <div class="article-meta">
+            <span class="meta-badge">
+                <span class="mini-avatar" aria-hidden="true">{{ article.author|slice:":1"|upper }}</span>
+                {{ article.author }}
+            </span>
+            <span class="meta-pill">{{ article.published_on|date:"M d, Y" }}</span>
+            <span class="meta-pill">{{ article.read_time }} min read</span>
+        </div>
+
+        <h2 class="article-card-title">
+            <a href="{% url 'spec_article' article.id %}">{{ article.title }}</a>
+        </h2>
+
+        <p class="article-excerpt">
+            {{ article.content|truncatechars:160 }}
+        </p>
+
+        <div class="card-footer">
+            <a href="{% url 'spec_article' article.id %}" class="btn btn-soft btn-sm">Read More</a>
+            <div class="card-quick-links">
+                <a href="{% url 'update' article.id %}" class="muted-link">Edit</a>
+                <a href="{% url 'delete' article.id %}" class="muted-link danger-link">Delete</a>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+
+<div class="empty-state-card is-hidden" id="clientEmptyState">
+    <div class="empty-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+    </div>
+    <h3>No matching articles found</h3>
+    <p>Try a different keyword or clear the search box to see all {{ total_count }} articles.</p>
+    <div class="empty-actions">
+        <button type="button" class="btn btn-secondary" id="clearFilterBtn">Clear Search</button>
+    </div>
+</div>
+
+{% elif search_query %}
+<div class="empty-state-card">
+    <div class="empty-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+    </div>
+    <h3>No articles matched "{{ search_query }}"</h3>
+    <p>
+        We couldn't find any articles with that title, author, or keyword. Check your spelling,
+        try a broader term, or write a new article on this topic.
+    </p>
+    <div class="empty-actions">
+        <a href="{% url 'all_articles' %}" class="btn btn-secondary">Show All Articles</a>
+        <a href="{% url 'form' %}" class="btn btn-gradient">Write New Article</a>
+    </div>
+</div>
+
+{% else %}
+<div class="empty-state-card">
+    <div class="empty-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+        </svg>
+    </div>
+    <h3>No articles published yet</h3>
+    <p>
+        This archive is currently empty. Add your first article — such as a news digest,
+        tutorial, project update, or opinion column — to bring this page to life.
+    </p>
+    <div class="empty-actions">
+        <a href="{% url 'form' %}" class="btn btn-gradient">Publish Your First Article</a>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Back to Home</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

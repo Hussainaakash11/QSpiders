@@ -1,0 +1,190 @@
+{% extends 'articleapp/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <div class="hero-content">
+        <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Modern Editorial Studio
+        </span>
+        <h1>Write, organize, and share stories worth reading.</h1>
+        <p class="hero-subtitle">
+            Craft crisp articles, search your growing library in seconds, and keep every piece fresh
+            with effortless editing — all in one colorful, distraction-free workspace.
+        </p>
+        <div class="hero-actions">
+            <a href="{% url 'all_articles' %}" class="btn btn-hero-primary">
+                Explore Articles
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+            <a href="{% url 'form' %}" class="btn btn-hero-glass">
+                + Write an Article
+            </a>
+        </div>
+    </div>
+
+    <div class="stats-grid" aria-label="Library overview">
+        <div class="stat-box stat-indigo">
+            <span class="stat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                </svg>
+            </span>
+            <div>
+                <span class="stat-value">{{ total_articles }}</span>
+                <span class="stat-label">Published Article{{ total_articles|pluralize }}</span>
+            </div>
+        </div>
+
+        <div class="stat-box stat-emerald">
+            <span class="stat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+            </span>
+            <div>
+                <span class="stat-value">{{ total_authors }}</span>
+                <span class="stat-label">Contributing Author{{ total_authors|pluralize }}</span>
+            </div>
+        </div>
+
+        <div class="stat-box stat-amber">
+            <span class="stat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+            </span>
+            <div>
+                <span class="stat-value">
+                    {% if latest_article %}
+                        {{ latest_article.published_on|date:"M d" }}
+                    {% else %}
+                        Ready
+                    {% endif %}
+                </span>
+                <span class="stat-label">
+                    {% if latest_article %}
+                        Latest Publication
+                    {% else %}
+                        Waiting for First Post
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-header">
+        <div>
+            <h2>Latest Articles</h2>
+            <p class="section-subtitle">Fresh stories, news briefs, and updates from your collection.</p>
+        </div>
+        {% if recent_articles %}
+        <a href="{% url 'all_articles' %}" class="pill-link">View all articles &rarr;</a>
+        {% endif %}
+    </div>
+
+    {% if recent_articles %}
+    <div class="article-grid">
+        {% for article in recent_articles %}
+        <article class="article-card card-accent">
+            <div class="article-meta">
+                <span class="meta-badge">
+                    <span class="mini-avatar" aria-hidden="true">{{ article.author|slice:":1"|upper }}</span>
+                    {{ article.author }}
+                </span>
+                <span class="meta-pill">{{ article.published_on|date:"M d, Y" }}</span>
+                <span class="meta-pill">{{ article.read_time }} min read</span>
+            </div>
+            <h3 class="article-card-title">
+                <a href="{% url 'spec_article' article.id %}">{{ article.title }}</a>
+            </h3>
+            <p class="article-excerpt">
+                {{ article.content|truncatechars:140 }}
+            </p>
+            <div class="card-footer">
+                <a href="{% url 'spec_article' article.id %}" class="read-more-link">
+                    Read article
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+                <a href="{% url 'update' article.id %}" class="muted-link">Edit</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state-card">
+        <div class="empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+        </div>
+        <h3>Your editorial library is ready for its first story</h3>
+        <p>
+            You haven't published any articles yet. Start with a quick news brief, a how-to guide,
+            or personal notes — it takes less than a minute to publish.
+        </p>
+        <div class="empty-actions">
+            <a href="{% url 'form' %}" class="btn btn-gradient">Write Your First Article</a>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<section class="section-block">
+    <div class="section-header">
+        <div>
+            <h2>Built for Effortless Publishing</h2>
+            <p class="section-subtitle">Everything you need to manage articles from first draft to final edit.</p>
+        </div>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card feature-purple">
+            <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                </svg>
+            </span>
+            <h3>Distraction-Free Writing</h3>
+            <p>Compose with live word counts, estimated reading time, and flexible publish timestamps.</p>
+        </div>
+        <div class="feature-card feature-teal">
+            <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </span>
+            <h3>Instant Search &amp; Sorting</h3>
+            <p>Find any story by title, author, or keyword and sort your archive by date or title.</p>
+        </div>
+        <div class="feature-card feature-coral">
+            <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+            </span>
+            <h3>Safe Updates &amp; Cleanup</h3>
+            <p>Edit existing articles anytime with pre-filled details, or safely remove drafts with confirmation.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

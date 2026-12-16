@@ -1,0 +1,135 @@
+{% extends 'articleapp/base.html' %}
+
+{% block title %}Edit: {{ article.title }}{% endblock %}
+
+{% block content %}
+<section class="page-header page-header-banner">
+    <div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="{% url 'all_articles' %}">Articles</a>
+            <span aria-hidden="true">/</span>
+            <a href="{% url 'spec_article' article.id %}">{{ article.title|truncatechars:35 }}</a>
+            <span aria-hidden="true">/</span>
+            <span>Edit</span>
+        </nav>
+        {% if submited %}
+        <h1>Changes Saved</h1>
+        <p class="page-subtitle">Your updates have been applied to the published article.</p>
+        {% else %}
+        <h1>Edit Article</h1>
+        <p class="page-subtitle">Refine the headline, update the copy, or adjust publication details.</p>
+        {% endif %}
+    </div>
+</section>
+
+{% if submited %}
+<div class="status-card status-success">
+    <div class="status-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+    </div>
+    <h2>"{{ article.title }}" was updated successfully!</h2>
+    <p>
+        Updated by <strong>{{ article.author }}</strong>
+        &bull; {{ article.word_count }} word{{ article.word_count|pluralize }}
+        ({{ article.read_time }} min read).
+    </p>
+    <div class="status-actions">
+        <a href="{% url 'spec_article' article.id %}" class="btn btn-gradient">View Updated Article</a>
+        <a href="{% url 'all_articles' %}" class="btn btn-secondary">All Articles</a>
+        <a href="{% url 'update' article.id %}" class="btn btn-ghost">Continue Editing</a>
+    </div>
+</div>
+{% else %}
+<div class="editor-layout">
+    <div class="editor-main">
+        {% if error %}
+        <div class="alert-banner alert-error" role="alert">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="post" class="card-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="id_title">Article Title <span class="required-star">*</span></label>
+                <input
+                    type="text"
+                    id="id_title"
+                    name="title"
+                    value="{{ article.title }}"
+                    maxlength="120"
+                    required
+                >
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label for="id_author">Author Name <span class="required-star">*</span></label>
+                    <input
+                        type="text"
+                        id="id_author"
+                        name="author"
+                        value="{{ article.author }}"
+                        maxlength="50"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="id_published_on">Published On</label>
+                    <input
+                        type="datetime-local"
+                        id="id_published_on"
+                        name="published_on"
+                        value="{% if raw_published_on %}{{ raw_published_on }}{% else %}{{ article.published_on|date:'Y-m-d\TH:i' }}{% endif %}"
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="id_content">Article Content <span class="required-star">*</span></label>
+                    <span class="live-counter" id="contentStats">0 words &bull; 1 min read</span>
+                </div>
+                <textarea id="id_content" name="content" rows="10" required>{{ article.content }}</textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-gradient">Save Changes</button>
+                <a href="{% url 'spec_article' article.id %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <aside class="editor-sidebar">
+        <div class="info-card info-card-accent">
+            <h3>Article Details</h3>
+            <dl class="detail-list">
+                <div>
+                    <dt>Article ID</dt>
+                    <dd>#{{ article.id }}</dd>
+                </div>
+                <div>
+                    <dt>Current Author</dt>
+                    <dd>{{ article.author }}</dd>
+                </div>
+                <div>
+                    <dt>Published</dt>
+                    <dd>{{ article.published_on|date:"M d, Y, g:i A" }}</dd>
+                </div>
+            </dl>
+        </div>
+        <div class="info-card info-card-danger">
+            <h3>Danger Zone</h3>
+            <p>Need to remove this article completely from the library?</p>
+            <a href="{% url 'delete' article.id %}" class="btn btn-danger-outline btn-sm">Delete Article</a>
+        </div>
+    </aside>
+</div>
+{% endif %}
+{% endblock %}

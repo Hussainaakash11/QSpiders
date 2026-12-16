@@ -1,0 +1,47 @@
+{% extends 'articleapp/base.html' %}
+
+{% block title %}Delete: {{ article.title }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{% url 'home' %}">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{% url 'all_articles' %}">Articles</a>
+    <span aria-hidden="true">/</span>
+    <a href="{% url 'spec_article' article.id %}">{{ article.title|truncatechars:35 }}</a>
+    <span aria-hidden="true">/</span>
+    <span>Delete</span>
+</nav>
+
+<div class="confirm-wrapper">
+    <div class="confirm-card">
+        <div class="confirm-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"></path>
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+            </svg>
+        </div>
+        <h1>Delete this article?</h1>
+        <p class="confirm-subtitle">
+            This action is permanent and cannot be undone. Once deleted, the article will be removed from your library.
+        </p>
+
+        <div class="delete-preview">
+            <div class="article-meta">
+                <span class="meta-badge">{{ article.author }}</span>
+                <span class="meta-pill">{{ article.published_on|date:"M d, Y" }}</span>
+                <span class="meta-pill">{{ article.word_count }} word{{ article.word_count|pluralize }}</span>
+            </div>
+            <h2>{{ article.title }}</h2>
+            <p>{{ article.content|truncatechars:180 }}</p>
+        </div>
+
+        <form method="post" class="confirm-actions">
+            {% csrf_token %}
+            <a href="{% url 'spec_article' article.id %}" class="btn btn-secondary">No, Keep Article</a>
+            <button type="submit" class="btn btn-danger">Yes, Delete Permanently</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
