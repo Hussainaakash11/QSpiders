@@ -14,6 +14,7 @@ Methods:
 */
 
 
+/*
 // Accessing the HTML document's head element
 const head = document.head;
 console.log(head);
@@ -25,9 +26,9 @@ console.log(body);
 // Changing the text color of the entire body
 body.style.color = "black";
 
-/*
-    DOM Methods
-*/
+
+//    DOM Methods
+
 
 // Selecting an element using its ID
 const h1 = document.getElementById("heading");
@@ -37,3 +38,10 @@ h1.textContent = "Hi World";
 
 // Changing the text color
 h1.style.color = "blue";
+*/
+
+const divs = document.getElementsByClassName("child");
+divs[0].computedStyleMap.color = "red";
+divs[1].computedStyleMap.color = "green";
+divs[2].computedStyleMap.color = "blue";
+divs[3].computedStyleMap.color = "yellow";
