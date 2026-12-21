@@ -1,0 +1,27 @@
+.navbar{
+    background-color: black;
+    overflow: hidden;
+    border: 1px solid black;
+}
+
+a{
+    color: white;
+    font-size: 30px;
+    text-decoration: none;
+    padding: 15px 15px;
+    float: left;
+}
+
+.inside a{
+    float: right;
+}
+
+.navbar a:hover{
+    background-color: white;
+    color: black;
+}
+
+.inside a:hover{
+    background-color: red;
+    color: white;
+}
