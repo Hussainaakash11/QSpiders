@@ -38,10 +38,49 @@ h1.textContent = "Hi World";
 
 // Changing the text color
 h1.style.color = "blue";
-*/
+
 
 const divs = document.getElementsByClassName("child");
-divs[0].computedStyleMap.color = "red";
-divs[1].computedStyleMap.color = "green";
-divs[2].computedStyleMap.color = "blue";
-divs[3].computedStyleMap.color = "yellow";
+divs[0].style.color = "red";
+divs[1].style.color = "green";
+divs[2].style.color = "blue";
+divs[3].style.color = "yellow";
+
+const divTags = document.getElementsByTagName("div")
+console.log("divTags:", divTags)
+
+
+const heading = document.querySelector("#heading");
+h1.textContent = "Hello World";
+
+const tag = document.querySelectorAll(".child");
+console.log(tag);
+
+
+const divHtmlcollection = document.getElementsByClassName("child");
+const divNodelist = document.querySelectorAll(".child");
+
+console.log(divHtmlcollection);
+console.log(divNodelist);
+
+divNodelist[4].remove();
+
+console.log(divHtmlcollection);
+console.log(divNodelist);
+*/
+
+const h1 = document.createElement("h1");
+h1.textContent = "Hellooooooooooooooooo";
+h1.style.color = "blue";
+console.log(h1);
+
+const rooot = document.querySelector(".rooot");
+rooot.appendChild(h1);
+
+//step 2
+const cont = document.querySelector(".cont");
+cont.innerHTML = `<div class="child c1">child 1</div>
+<div class="child c2">child 2</div>
+<div class="child c3">child 3</div>
+<div class="child c4">child 4</div>
+<div class="child c5">child 5</div>`;

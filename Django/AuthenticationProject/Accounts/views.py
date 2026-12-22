@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from Accounts.forms import SignUpForm,LoginForm
  
 
 # Create your views here.
@@ -13,7 +14,11 @@ def recent_view(request):
     return render(request,'Accounts/recent.html')
 
 def signup_view(request):
-    return render(request,'Accounts/signup.html')
+    form = SignUpForm()
+    context = {'form': form}
+    return render(request,'Accounts/signup.html',context)
 
 def login_view(request):
-    return render(request,'Accounts/login.html')
+    form = LoginForm()
+    context = {'form': form}
+    return render(request,'Accounts/login.html',context)
