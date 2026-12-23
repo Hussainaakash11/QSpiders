@@ -9,5 +9,6 @@ urlpatterns = [
     path('recent/',views.recent_view, name="recent"),
     path('signup/',views.signup_view, name="signup"),
     path('login/',views.login_view, name="login"),
+    path('logout/',views.logout_view, name='logout')
 
 ]
