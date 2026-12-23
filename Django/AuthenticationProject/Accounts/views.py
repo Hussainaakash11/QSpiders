@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from django.http import HttpResponse
 from Accounts.forms import SignUpForm,LoginForm
  
@@ -15,6 +15,14 @@ def recent_view(request):
 
 def signup_view(request):
     form = SignUpForm()
+    if request.method == 'POST':
+        form = SignUpForm(request.POST)
+        if form.is_valid():
+            user = form.save(commit=False)
+            # Make the password hashable which set_password does
+            user.set_password(form.cleaned_data['password']) 
+            user.save()
+            return redirect('login')
     context = {'form': form}
     return render(request,'Accounts/signup.html',context)
 
