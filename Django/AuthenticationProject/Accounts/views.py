@@ -1,4 +1,5 @@
 from django.shortcuts import render,redirect
+from django.contrib import messages
 from django.http import HttpResponse
 from Accounts.forms import SignUpForm,LoginForm
  
@@ -22,6 +23,7 @@ def signup_view(request):
             # Make the password hashable which set_password does
             user.set_password(form.cleaned_data['password']) 
             user.save()
+            messages.success(request,"Signed up successfull")
             return redirect('login')
     context = {'form': form}
     return render(request,'Accounts/signup.html',context)
